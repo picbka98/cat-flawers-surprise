@@ -4,13 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сюрприз</title>
+<link rel="preload" as="image" href="./gift-frames.jpg">
 <style>
 html, body { margin: 0; min-height: 100%; }
 body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: #f5d9e5; }
-img { display: block; width: 100%; height: 100vh; height: 100dvh; object-fit: contain; }
+#scene { display: block; width: min(100vw, 116.2234vh); width: min(100vw, 116.2234dvh); height: auto; aspect-ratio: 437 / 376; background: url('./gift-frames.jpg') left center / 800% 100% no-repeat; }
+#fallback { display: block; max-width: 100vw; max-height: 100vh; }
+[hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<img src="./767228bacb53b79f0b24a088ac6287dfe9376f5d082da0fd87ea3fa4be267ad0.gif" alt="Анимация подарка">
+<canvas id="scene" width="437" height="376" role="img" aria-label="Подарочная коробка раскрывается, появляется котик с цветами"></canvas>
+<img id="fallback" hidden src="./767228bacb53b79f0b24a088ac6287dfe9376f5d082da0fd87ea3fa4be267ad0.gif" alt="Анимация подарка">
+<script>
+const canvas = document.getElementById('scene');
+const ctx = canvas.getContext('2d');
+const frames = new Image();
+const width = 437, height = 376, count = 8;
+function fallback() { canvas.hidden = true; document.getElementById('fallback').hidden = false; }
+frames.onerror = fallback;
+frames.onload = () => {
+ if (!ctx) { fallback(); return; }
+ function draw(position) {
+  const a = Math.min(Math.floor(position), count - 1);
+  const b = Math.min(a + 1, count - 1);
+  const blend = position - a;
+  ctx.globalAlpha = 1;
+  ctx.drawImage(frames, a * width, 0, width, height, 0, 0, width, height);
+  if (b !== a) {
+   ctx.globalAlpha = blend;
+   ctx.drawImage(frames, b * width, 0, width, height, 0, 0, width, height);
+   ctx.globalAlpha = 1;
+  }
+ } 
+ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(count - 1); return; }
+ const start = performance.now();
+ const duration = 2300;
+ function animate(now) {
+  const progress = Math.min(1, (now - start) / duration);
+  draw(progress * (count - 1));
+  if (progress < 1) requestAnimationFrame(animate);
+ }
+ requestAnimationFrame(animate);
+};
+frames.src = './gift-frames.jpg';
+</script>
+<noscript><style>#scene, #fallback { display: none !important; }</style><img src="./767228bacb53b79f0b24a088ac6287dfe9376f5d082da0fd87ea3fa4be267ad0.gif" alt="Анимация подарка" style="max-width:100%;max-height:100vh"></noscript>
 </body>
 </html>
