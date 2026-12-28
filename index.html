@@ -32,7 +32,7 @@ button:focus-visible { outline: 3px solid #653647; outline-offset: 5px; }
 <img id="gift" src="./767228bacb53b79f0b24a088ac6287dfe9376f5d082da0fd87ea3fa4be267ad0.gif" alt="Анимированная подарочная коробка">
 <div class="bouquet" id="flowers" hidden aria-label="Букет и котик">💐<span class="cat">🐱</span></div>
 </div>
-<p></p>
+<div style="height: 18px" aria-hidden="true"></div>
 <button type="button" id="toggle" aria-expanded="false">Открыть подарок ♡</button>
 </main>
 <script>
@@ -44,7 +44,7 @@ button.addEventListener('click', () => {
  document.getElementById('flowers').hidden = !opened;
  document.getElementById('title').textContent = opened ? 'Цветы для тебя!' : 'Для тебя';
  document.getElementById('message').textContent = opened ? 'Котик принёс тебе букет. Пусть этот день будет прекрасным! ♡' : 'В этой коробке спрятался сюрприз. Открой его!';
- button.textContent = opened ? 'Открыть ещё раз ↻' : 'Открыть подарок ♡';
+ button.textContent = opened ? 'Закрыть подарок ↻' : 'Открыть подарок ♡';
 });
 </script>
 </body>
