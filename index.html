@@ -14,7 +14,7 @@ body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center
 </style>
 </head>
 <body>
-<canvas id="scene" width="437" height="376" role="img" aria-label="Подарочная коробка раскрывается, появляется котик с цветами"></canvas>
+<canvas id="scene" width="437" height="376" role="img" aria-label="Подарочная коробка раскрывается, появляется котик с цветами и поздравление «С Новым годом!»"></canvas>
 <img id="fallback" hidden src="./767228bacb53b79f0b24a088ac6287dfe9376f5d082da0fd87ea3fa4be267ad0.gif" alt="Анимация подарка">
 <script>
 const canvas = document.getElementById('scene');
@@ -35,6 +35,27 @@ frames.onload = () => {
    ctx.globalAlpha = blend;
    ctx.drawImage(frames, b * width, 0, width, height, 0, 0, width, height);
    ctx.globalAlpha = 1;
+  }
+  const greeting = Math.max(0, Math.min(1, (position - 4.8) / 1.8));
+  if (greeting > 0) {
+   ctx.save();
+   ctx.globalAlpha = greeting;
+   const shade = ctx.createLinearGradient(0, height - 80, 0, height);
+   shade.addColorStop(0, 'rgba(66, 22, 42, 0)');
+   shade.addColorStop(1, 'rgba(66, 22, 42, 0.85)');
+   ctx.fillStyle = shade;
+   ctx.fillRect(0, height - 80, width, 80);
+   ctx.font = 'bold 34px Georgia, serif';
+   ctx.textAlign = 'center';
+   ctx.textBaseline = 'middle';
+   ctx.shadowColor = '#57233c';
+   ctx.shadowBlur = 5;
+   ctx.lineWidth = 2;
+   ctx.strokeStyle = '#874762';
+   ctx.strokeText('С Новым годом!', width / 2, height - 32, width - 24);
+   ctx.fillStyle = '#fff0bc';
+   ctx.fillText('С Новым годом!', width / 2, height - 32, width - 24);
+   ctx.restore();
   }
  } 
  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(count - 1); return; }
